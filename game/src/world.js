@@ -157,13 +157,18 @@ export function submitWord(world) {
   const chain = world.chain + 1;
   const points = pointsForWord(word, chain);
   const planks = planksForWord(word);
+  const base = word.length * word.length;
+  const bonus = chain > 1 ? (chain - 1) * 3 : 0;
+  const breakdown = bonus > 0
+    ? `+${points} = ${base} (${word.length}²) + ${bonus} chain bonus`
+    : `+${points} = ${base} (${word.length}²)`;
   world.score += points;
   world.planks += planks;
   world.chain = chain;
   world.lastWord = word;
   world.played.add(word);
   world.wordsPlayed.push({ word, points, planks });
-  world.feedback = `+${points} — "${word.toUpperCase()}" laid ${planks} planks! Next word must start with "${word[word.length - 1].toUpperCase()}".`;
+  world.feedback = `${breakdown} — "${word.toUpperCase()}" laid ${planks} planks! Next word must start with "${word[word.length - 1].toUpperCase()}".`;
   world.feedbackKind = 'good';
   // Refill only the tiles that were spent, keeping the chain letter on the rack.
   const need = word[word.length - 1];

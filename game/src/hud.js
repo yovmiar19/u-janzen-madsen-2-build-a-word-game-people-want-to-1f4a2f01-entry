@@ -66,9 +66,15 @@ export function showScreen(world) {
   $('hud').classList.toggle('hidden', world.screen !== 'play');
   if (world.screen === 'over') {
     $('over-title').textContent = world.won ? 'YOU REACHED THE LIGHTHOUSE!' : 'THE SUN HAS SET';
+    $('over-tagline').textContent = world.won
+      ? 'The lighthouse is lit — the bridge is yours.'
+      : 'The bridge waits for tomorrow — but look what you built.';
     $('over-score').textContent = String(world.score);
     $('over-words').textContent = String(world.wordsPlayed.length);
     $('over-planks').textContent = `${world.planks} / ${BRIDGE_TARGET}`;
+    const overMinutes = Math.floor(world.timeLeft / 60);
+    const overSeconds = Math.floor(world.timeLeft % 60);
+    $('over-time').textContent = `${overMinutes}:${String(overSeconds).padStart(2, '0')}`;
     const best = $('over-best');
     best.textContent = world.score >= world.best && world.score > 0
       ? `NEW BEST SCORE!`

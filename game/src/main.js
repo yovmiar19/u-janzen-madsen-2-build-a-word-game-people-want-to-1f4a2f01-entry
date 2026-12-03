@@ -1,6 +1,6 @@
 // main.js — boot and the one loop: the 3D scene renders every frame, the
 // clock ticks in fixed steps, and the HUD follows the world. ?seed=N fixes
-// the letter rack; ?shot=start|play|end stages that scene instead of the
+// the letter rack; ?shot=start|play|reject|end stages that scene instead of the
 // live loop and sets window.__shotReady once it has been painted twice.
 import { createWorld, tick } from './world.js';
 import { createScene } from './scene3d.js';

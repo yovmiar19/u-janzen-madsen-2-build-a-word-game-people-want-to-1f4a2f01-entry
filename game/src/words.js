@@ -135,7 +135,7 @@ const WORDS = [
   'group', 'grow', 'growth', 'guard', 'guess', 'guest', 'guide', 'guilt',
   'guitar', 'gun', 'guy', 'habit', 'hair', 'half', 'hall', 'hand', 'handle',
   'hang', 'happen', 'happy', 'hard', 'harm', 'harvest', 'hat', 'hate', 'have',
-  'hawk', 'head', 'heal', 'health', 'hear', 'heart', 'heat', 'heavy', 'heel',
+  'hawk', 'head', 'heal', 'healed', 'health', 'hear', 'heart', 'heat', 'heavy', 'heel',
   'height', 'hello', 'help', 'hen', 'her', 'herd', 'here', 'hero', 'herself',
   'hide', 'high', 'hill', 'hint', 'hip', 'hire', 'history', 'hit', 'hobby',
   'hold', 'hole', 'holiday', 'hollow', 'holy', 'home', 'honest', 'honey',

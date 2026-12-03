@@ -74,6 +74,8 @@ button { font-family: inherit; cursor: pointer; }
 .panel .foot { font-size: 15px; color: rgba(255,248,225,.7); }
 .panel button { margin-top: 10px; font-size: 22px; }
 .final { display: flex; gap: 10px; justify-content: center; margin: 12px 0; }
+.final .stat.big { min-width: 0; flex: 1; padding: 10px 8px; }
+.final .stat.big span:last-child { font-size: 32px; }
 .best { font-size: 22px; font-weight: bold; color: #aeea00; }
-#over-list { text-align: left; font-size: 18px; max-height: 180px; overflow-y: auto; }
+#over-list { text-align: left; font-size: 18px; max-height: 212px; overflow-y: auto; }
 #over-list li { padding: 2px 0; border-bottom: 1px solid rgba(255,202,40,.25); }

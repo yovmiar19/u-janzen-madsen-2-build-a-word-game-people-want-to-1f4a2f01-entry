@@ -4,7 +4,12 @@
 import { BRIDGE_TARGET } from './scoring.js';
 
 const BRIDGE_LENGTH = 30;
-const TILE_Y = 2.2;
+// The rack arc hangs high and peaks in the middle: the centre tile used to
+// sit dead-centre behind the lantern-keeper's cone hat (the chase camera
+// looks straight down that line), so its letter was hidden. The peak lifts
+// the middle tiles clear of the hat while the arc still reads as one rack.
+const TILE_Y = 3.0;
+const TILE_ARC_LIFT = 1.0;
 
 /** A canvas texture with one big letter on a warm wooden tile face. */
 export function makeLetterTexture(letter, used) {
@@ -272,9 +277,10 @@ export function createScene(canvas, world) {
     for (let i = 0; i < tiles.length; i += 1) {
       const used = world.used.includes(i);
       const baseX = (i - 3) * 1.45;
+      const arcLift = TILE_ARC_LIFT * (1 - Math.pow((i - 3) / 3, 2));
       tiles[i].position.set(
         baseX,
-        TILE_Y + Math.sin(time * 1.6 + i * 0.9) * 0.14 - (used ? 0.9 : 0),
+        TILE_Y + arcLift + Math.sin(time * 1.6 + i * 0.9) * 0.14 - (used ? 0.9 : 0),
         walker.position.z - 4.2,
       );
       tiles[i].rotation.y = Math.sin(time * 0.8 + i) * 0.12;
